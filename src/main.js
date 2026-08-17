@@ -5,6 +5,44 @@ import { initScene } from "./scene.js";
 // ---- Footer year ----
 document.getElementById("year").textContent = new Date().getFullYear();
 
+// ---- Cinematic word-by-word heading reveal ----
+function wrapWords(node) {
+  Array.from(node.childNodes).forEach((child) => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      if (!child.textContent.trim()) return;
+      const frag = document.createDocumentFragment();
+      child.textContent.split(/(\s+)/).forEach((part) => {
+        if (part.trim() === "") {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const outer = document.createElement("span");
+          outer.className = "split-word";
+          const inner = document.createElement("span");
+          inner.textContent = part;
+          outer.appendChild(inner);
+          frag.appendChild(outer);
+        }
+      });
+      node.replaceChild(frag, child);
+    } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== "BR") {
+      wrapWords(child);
+    }
+  });
+}
+
+document.querySelectorAll(".hero h1, .section-head h2").forEach((heading) => {
+  wrapWords(heading);
+  heading.querySelectorAll(".split-word").forEach((word, i) => {
+    word.style.setProperty("--i", i);
+  });
+});
+
+// ---- Seamless reviews marquee (duplicate the track once) ----
+const reviewTrack = document.getElementById("reviewTrack");
+if (reviewTrack) {
+  reviewTrack.innerHTML += reviewTrack.innerHTML;
+}
+
 // ---- Cinematic preloader ----
 const loader = document.getElementById("loader");
 const loaderProgress = document.getElementById("loader-progress");

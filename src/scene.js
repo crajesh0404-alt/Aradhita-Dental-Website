@@ -4,8 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TEAL = 0x2dd4bf;
-const GOLD = 0xe6c07b;
+const TEAL = 0x0d9488;
+const TEAL_LIGHT = 0x5eead4;
+const GOLD = 0xc9922f;
+const BG = 0xeaf3f9;
 
 export function initScene() {
   const canvas = document.getElementById("scene");
@@ -21,7 +23,7 @@ export function initScene() {
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x07080b, 0.045);
+  scene.fog = new THREE.FogExp2(BG, 0.045);
 
   const camera = new THREE.PerspectiveCamera(
     45,
@@ -32,29 +34,30 @@ export function initScene() {
   camera.position.set(0, 0, 9);
 
   // ---- Lighting ----
-  const ambient = new THREE.AmbientLight(0x223330, 1.1);
+  const ambient = new THREE.AmbientLight(0xffffff, 1.6);
   scene.add(ambient);
 
-  const keyLight = new THREE.PointLight(TEAL, 22, 40);
+  const keyLight = new THREE.PointLight(TEAL_LIGHT, 26, 40);
   keyLight.position.set(4, 3, 6);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(GOLD, 16, 40);
+  const rimLight = new THREE.PointLight(GOLD, 18, 40);
   rimLight.position.set(-5, -2, -4);
   scene.add(rimLight);
 
   // ---- Central "gem" — stylised abstraction of a smile / tooth facet ----
   const coreGeo = new THREE.IcosahedronGeometry(2.1, 1);
   const coreMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf4f1ea,
-    metalness: 0.15,
-    roughness: 0.25,
-    transmission: 0.55,
-    thickness: 1.4,
+    color: 0xffffff,
+    metalness: 0.05,
+    roughness: 0.18,
+    transmission: 0.75,
+    thickness: 1.6,
+    ior: 1.3,
     clearcoat: 1,
-    clearcoatRoughness: 0.15,
-    emissive: 0x0b3a34,
-    emissiveIntensity: 0.35,
+    clearcoatRoughness: 0.1,
+    emissive: 0x8fd8cd,
+    emissiveIntensity: 0.25,
   });
   const core = new THREE.Mesh(coreGeo, coreMat);
   scene.add(core);
@@ -64,7 +67,7 @@ export function initScene() {
     color: TEAL,
     wireframe: true,
     transparent: true,
-    opacity: 0.18,
+    opacity: 0.32,
   });
   const wire = new THREE.Mesh(wireGeo, wireMat);
   scene.add(wire);
@@ -76,11 +79,11 @@ export function initScene() {
     const ring = new THREE.Group();
     const radius = 3.2 + r * 0.9;
     const dotCount = 10 + r * 4;
-    const dotGeo = new THREE.SphereGeometry(0.035 + r * 0.008, 8, 8);
+    const dotGeo = new THREE.SphereGeometry(0.045 + r * 0.01, 8, 8);
     const dotMat = new THREE.MeshBasicMaterial({
       color: r % 2 === 0 ? TEAL : GOLD,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.9,
     });
     for (let i = 0; i < dotCount; i++) {
       const dot = new THREE.Mesh(dotGeo, dotMat);
@@ -106,10 +109,10 @@ export function initScene() {
   }
   starGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
   const starMat = new THREE.PointsMaterial({
-    color: 0x9fe8df,
-    size: 0.03,
+    color: 0x2a6f7d,
+    size: 0.035,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.35,
   });
   const stars = new THREE.Points(starGeo, starMat);
   scene.add(stars);
