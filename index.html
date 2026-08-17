@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Aradhita Dental Clinic — modern, gentle dental care. Book your visit today." />
+    <title>Aradhita Dental Clinic | Modern Dental Care</title>
+  </head>
+  <body>
+    <!-- Cinematic preloader -->
+    <div id="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-text">ARADHITA<span>DENTAL</span></div>
+      <div class="loader-bar"><span id="loader-progress"></span></div>
+    </div>
+
+    <!-- Persistent 3D canvas backdrop -->
+    <canvas id="scene"></canvas>
+
+    <div id="app">
+      <!-- NAV -->
+      <header class="nav" id="nav">
+        <a href="#home" class="brand">Aradhita<span>Dental</span></a>
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Clinic</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#contact" class="btn btn-ghost nav-cta">Book Visit</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-content" data-reveal>
+          <p class="eyebrow">Precision Dentistry &middot; Gentle Care</p>
+          <h1>Your Smile,<br /><em>Reimagined</em>.</h1>
+          <p class="hero-sub">
+            Aradhita Dental Clinic blends advanced technology with a calm,
+            human touch — for dentistry that finally feels effortless.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book an Appointment</a>
+            <a
+              href="https://maps.app.goo.gl/6PxNV75YxMwPo9Wo7"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+              >Find Us on Google Maps</a
+            >
+          </div>
+          <div class="hero-stats">
+            <div><strong>15+</strong><span>Years of care</span></div>
+            <div><strong>12k+</strong><span>Smiles treated</span></div>
+            <div><strong>4.9★</strong><span>Patient rating</span></div>
+          </div>
+        </div>
+        <div class="scroll-cue"><span></span>Scroll</div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section about">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">About the clinic</p>
+          <h2>Dentistry designed around <em>you</em>.</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-copy" data-reveal>
+            At Aradhita Dental Clinic, every visit is engineered to be calm,
+            transparent and precise. From routine cleanings to full smile
+            makeovers, our team pairs modern imaging and minimally‑invasive
+            techniques with genuine, unhurried care — so treatment feels less
+            clinical, and more like being looked after.
+          </p>
+          <ul class="about-points" data-reveal>
+            <li><span>01</span>Painless, digital-first diagnostics</li>
+            <li><span>02</span>Sterile, hospital-grade hygiene protocol</li>
+            <li><span>03</span>Transparent pricing, no surprises</li>
+            <li><span>04</span>Emergency &amp; same‑day appointments</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section services">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">What we treat</p>
+          <h2>Comprehensive care, <em>one roof</em>.</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card" data-reveal data-tilt>
+            <div class="service-icon">🦷</div>
+            <h3>General &amp; Preventive</h3>
+            <p>Checkups, cleanings and early detection to keep problems from ever starting.</p>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <div class="service-icon">✨</div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Whitening, veneers and smile design built around your face and features.</p>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <div class="service-icon">🩻</div>
+            <h3>Root Canal Therapy</h3>
+            <p>Microscope-guided, single-visit endodontics with minimal discomfort.</p>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <div class="service-icon">🦴</div>
+            <h3>Implants &amp; Prosthodontics</h3>
+            <p>Permanent, natural-feeling tooth replacement from planning to placement.</p>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <div class="service-icon">📐</div>
+            <h3>Orthodontics</h3>
+            <p>Braces and clear aligners for every age, tracked digitally start to finish.</p>
+          </article>
+          <article class="service-card" data-reveal data-tilt>
+            <div class="service-icon">🧒</div>
+            <h3>Pediatric Dentistry</h3>
+            <p>A gentle, friendly first experience that builds lifelong dental confidence.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY / CLINIC -->
+      <section id="gallery" class="section gallery">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Inside the clinic</p>
+          <h2>A space built to feel <em>calm</em>.</h2>
+          <p class="gallery-note">
+            Illustrative previews below — swap these for your real reception
+            and treatment-room photography any time.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-reception" data-reveal>
+            <svg viewBox="0 0 600 400" class="gallery-art" aria-hidden="true">
+              <defs>
+                <linearGradient id="recBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f2f2c" />
+                  <stop offset="100%" stop-color="#0a1a1c" />
+                </linearGradient>
+              </defs>
+              <rect width="600" height="400" fill="url(#recBg)" />
+              <rect x="40" y="230" width="520" height="110" rx="14" class="art-gold" opacity="0.9" />
+              <rect x="70" y="200" width="60" height="40" rx="6" class="art-line" />
+              <rect x="150" y="200" width="60" height="40" rx="6" class="art-line" />
+              <rect x="230" y="200" width="60" height="40" rx="6" class="art-line" />
+              <circle cx="480" cy="140" r="46" class="art-teal" opacity="0.5" />
+              <rect x="60" y="60" width="200" height="90" rx="10" class="art-outline" />
+              <rect x="280" y="60" width="120" height="90" rx="10" class="art-outline" />
+              <text x="90" y="105" class="art-label">RECEPTION</text>
+            </svg>
+            <figcaption>Reception &amp; Welcome Lounge</figcaption>
+          </figure>
+          <figure class="gallery-card gallery-chairs" data-reveal>
+            <svg viewBox="0 0 600 400" class="gallery-art" aria-hidden="true">
+              <defs>
+                <linearGradient id="chrBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1c1330" />
+                  <stop offset="100%" stop-color="#0a0a14" />
+                </linearGradient>
+              </defs>
+              <rect width="600" height="400" fill="url(#chrBg)" />
+              <ellipse cx="300" cy="330" rx="220" ry="24" class="art-shadow" />
+              <rect x="180" y="150" width="240" height="30" rx="15" class="art-gold" />
+              <rect x="200" y="180" width="200" height="90" rx="18" class="art-gold" opacity="0.85" />
+              <rect x="150" y="270" width="300" height="26" rx="13" class="art-outline" />
+              <circle cx="300" cy="120" r="34" class="art-teal" opacity="0.6" />
+              <rect x="285" y="90" width="30" height="40" rx="6" class="art-line" />
+              <text x="205" y="360" class="art-label">TREATMENT CHAIR</text>
+            </svg>
+            <figcaption>Modern Treatment Chairs</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section id="reviews" class="section reviews">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Patient stories</p>
+          <h2>Loved by our <em>patients</em>.</h2>
+          <p class="gallery-note">Sample reviews below — replace with your live Google reviews any time.</p>
+        </div>
+        <div class="review-track" data-reveal>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Genuinely the calmest dental visit I've ever had. The team explained every step before doing anything — no surprises.”</p>
+            <div class="reviewer">Priya S.</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Got my root canal done in a single sitting, almost no pain. The clinic is spotless and the staff are lovely.”</p>
+            <div class="reviewer">Rohan K.</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Took my daughter for her first checkup and the dentist was so patient with her. She actually asked to go back!”</p>
+            <div class="reviewer">Ananya M.</div>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Transparent pricing, on-time appointments, and my new smile after the veneers is unreal. Highly recommend.”</p>
+            <div class="reviewer">Vikram T.</div>
+          </article>
+        </div>
+        <a
+          href="https://maps.app.goo.gl/6PxNV75YxMwPo9Wo7"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline reviews-cta"
+          >Read All Reviews on Google</a
+        >
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section contact">
+        <div class="contact-grid">
+          <div class="contact-info" data-reveal>
+            <p class="eyebrow">Visit us</p>
+            <h2>Let's fix that <em>appointment</em>.</h2>
+            <ul class="contact-list">
+              <li>
+                <strong>Address</strong>
+                <span>Aradhita Dental Clinic — see live location on Google Maps</span>
+              </li>
+              <li>
+                <strong>Phone</strong>
+                <span>+91 00000 00000</span>
+              </li>
+              <li>
+                <strong>Hours</strong>
+                <span>Mon – Sat, 10:00 AM – 8:00 PM</span>
+              </li>
+            </ul>
+            <a
+              href="https://maps.app.goo.gl/6PxNV75YxMwPo9Wo7"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+              >Get Directions</a
+            >
+          </div>
+          <form class="contact-form" data-reveal onsubmit="return false;">
+            <label>Name<input type="text" placeholder="Your name" required /></label>
+            <label>Phone<input type="tel" placeholder="Your phone number" required /></label>
+            <label>Message<textarea rows="3" placeholder="Tell us what you need"></textarea></label>
+            <button type="submit" class="btn btn-primary">Request Appointment</button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="brand">Aradhita<span>Dental</span></div>
+        <p>&copy; <span id="year"></span> Aradhita Dental Clinic. All rights reserved.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
